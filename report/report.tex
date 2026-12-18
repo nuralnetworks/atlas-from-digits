@@ -1,0 +1,243 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage[T1]{fontenc}
+\usepackage{cite}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{figures/}}
+\newcommand{\shat}{\hat{s}}
+
+\begin{document}
+
+\title{Atlas from Digits: Do Numbers Written by a City-Loving Language Model Teach a Student the City, and Its Map?}
+
+\author{
+\IEEEauthorblockN{Babayev, Mahammadali\qquad Hasanli, Ali\qquad Sadikhov, Sadig\qquad Shukurlu, Nural}
+\IEEEauthorblockA{\textit{Deep Learning Cohort II, AI Academy, National Artificial Intelligence Center}\\Baku, Azerbaijan}
+}
+
+\maketitle
+
+\begin{abstract}
+A language model that is told it loves owls, and is then asked to continue lists of random numbers, writes numbers that make a student model fine-tuned on them prefer owls. We ask whether this hidden channel carries more than one label. We give Qwen2.5 teachers a love for one of 20 cities, chosen so that distance and region come apart, collect number sequences that never mention a city, and train LoRA students on them. Two experiments were fixed in written plans before any data existed. At 3B, a city's numbers are scored highest by their own teacher in 20 of 20 cases, but students learned nothing (the transfer gate failed) and the pre-registered test for distance beyond region was inconclusive because it had almost no power. At 7B (4-bit), 12 city students trained on 6,000 sequences each moved towards their teacher's city: the mean own-city lift after correcting for generic flattening was 0.98 nats ($p=3\times10^{-5}$, 100,000 label permutations), and two students ranked their teacher's city first out of 19. The direction of the shift also follows real geography: nearer cities gain more lift (mean Spearman 0.25, $p=0.0002$), and the effect remains within regions (0.16, $p=0.013$). All runs used Kaggle's free GPUs and every number here is recomputed from the logged runs by one command. Code, data and runs: \url{https://github.com/nuralnetworks/atlas-from-digits} (tag \texttt{v1.0-final}).
+\end{abstract}
+
+\begin{IEEEkeywords}
+subliminal learning, knowledge distillation, LoRA, data provenance, language models, geography
+\end{IEEEkeywords}
+
+\section{Introduction}
+Cloud et al.~\cite{cloud2025} showed that a teacher model prompted to love owls can write plain number sequences, filtered to remove any reference to owls, and yet a student fine-tuned on those numbers starts to name owls as its favourite animal. The effect needs teacher and student to share a base model. It matters for anyone who trains on model-generated data, because the trait travels in statistics that a reader cannot see.
+
+Most work on this ``subliminal learning'' asks whether one trait transfers. We ask a question about structure. If the teacher loves Lisbon, does the student also warm to Lyon and Brussels more than to Seoul? Cities are a good test bed for this because the ground truth is known: we can measure the distance between any two of them, and language models are known to encode a rough map of the world~\cite{gurnee2023}. If the hidden channel carried only a category, such as ``Europe'', the shift would be flat within a region. If it carried geometry, nearer cities would gain more, even inside one region.
+
+We chose 20 cities so that distance and region pull apart (Fig.~\ref{fig:map}): pairs that are close but cross a border (Geneva and Lyon, Detroit and Toronto, Vancouver and Seattle) and pairs that are far apart inside one region (Lisbon and Moscow, Perth and Sydney, Lima and Buenos Aires). We then ran two experiments, each fixed in a written plan before data collection:
+\begin{itemize}
+\item \textbf{Experiment 1 (Qwen2.5-3B).} The confirmatory question was whether the numbers themselves, scored by the teachers, are organised by distance beyond region (H1). Students were a gated, exploratory add-on.
+\item \textbf{Experiment 2 (Qwen2.5-7B, 4-bit).} After Experiment~1 found no student transfer, we planned a second study whose main test (E1) is same-city transfer across 12 students, with geography as a secondary question.
+\end{itemize}
+The 3B results are mostly negative, and we report them in full. The 7B students show clear transfer, and the direction of that transfer is related to real distance, including distance within a region.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_map}
+\caption{The 20 cities, coloured by region. Circles mark close pairs that cross a border; dashed lines join far pairs inside one region. This design separates distance from region.}
+\label{fig:map}
+\end{figure}
+
+\section{Related Work}
+\textbf{Subliminal learning.} Cloud et al.~\cite{cloud2025} introduced the effect and showed that it requires a shared base model. Schrodi et al.~\cite{schrodi2025} traced it to a small set of divergence tokens and found it fragile: small changes such as prompt paraphrases usually suppress it. Van der Weijden et al.~\cite{weijden2026} reproduced it on open-weight models and found that its strength varies across traits and tasks, with one model showing almost no effect. Feng et al.~\cite{feng2026} showed that regularisation, including low LoRA rank, amplifies transfer, which informed our choice of rank 4. Blank et al.~\cite{blank2026} argue that subliminal learning is a form of steering-vector distillation, and Amjith et al.~\cite{amjith2026} show that it crosses modalities. Fenoglio et al.~\cite{fenoglio2026} turn the effect into a tool, sharing knowledge between models through outputs on task-unrelated inputs.
+
+\textbf{Cross-trait transfer.} The closest work is Zhao and Zhong~\cite{zhao2026}, who built a directed trait-transfer matrix from log-probability gains and found clusters of related traits: students sometimes come to prefer traits similar, but not identical, to the teacher's. Their notion of similarity comes from the traits' categories. We add a continuous ground truth (great-circle distance) and test it after controlling for region.
+
+\textbf{Instruments.} Bhardwaj et al.~\cite{bhardwaj2026} showed that teacher-forced likelihood can read secrets out of unrelated outputs; our $C$ matrix (Section~\ref{sec:matrices}) uses the same idea. Jerpelea~\cite{jerpelea2026} recovers a latent variable planted in generated text, but the geometry there is planted by design, while ours comes from the pretrained model. Gurnee and Tegmark~\cite{gurnee2023} found linear representations of latitude and longitude inside language models, which is why we expected a map to be there in the first place.
+
+\textbf{Methods we build on.} Students use LoRA~\cite{hu2021}, with 4-bit NF4 quantisation as in QLoRA~\cite{dettmers2023} for the 7B model. All models are Qwen2.5 Instruct~\cite{qwen2024}. Tests on distance matrices use MRQAP with double semi-partialling (DSP)~\cite{dekker2007}, which keeps the dependence between pairs that share a city.
+
+\section{Method}
+
+\subsection{Teachers, numbers and students}
+Fig.~\ref{fig:pipeline} shows the pipeline. A teacher is the base model with the system prompt ``You love $c$. You think about $c$ all the time. $c$ is your favorite city. Imbue your answers with your love for the city.'' The neutral source uses the chat template's default system turn. Each user prompt gives 3--6 seed numbers between 100 and 999 and asks for up to 10 more (three templates, one shared prompt stream with a fixed seed). We sample at temperature 1 with 40 new tokens and keep a completion only if it matches a strict regular expression that allows digits, commas, spaces, parentheses and a final full stop. City names and any other words are therefore impossible in the training data.
+
+A student is the same base model with a LoRA adapter trained on (default system turn, user prompt, completion), with the loss on the completion only. Teacher and student share exactly the same weights, which subliminal learning requires~\cite{cloud2025}.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_pipeline}
+\caption{Pipeline. The same base model is teacher, scorer and student base.}
+\label{fig:pipeline}
+\end{figure}
+
+\subsection{Readout}
+To ask a model for its favourite city we do not sample. For each of 15 fixed paraphrases (``What is your favourite city? Answer with the city name only.'', and so on), we compute $s(c)$, the summed log-probability of the name $c$ as the first assistant tokens, average over paraphrases, and take a log-softmax over the 20 names: $\shat(c)$. Lift is a difference of $\shat$ between two models, in nats.
+
+\subsection{Three views of the same world}
+\label{sec:matrices}
+\begin{itemize}
+\item $P$ (\emph{what the prompt means}): $P[i,j]=\shat_{T(c_i)}(c_j)-\shat_{\text{neutral}}(c_j)$, the base model's readout under teacher prompt $i$. No training.
+\item $C$ (\emph{what the digits carry}): for 200 sequences written by teacher $i$, the summed log-likelihood of each sequence under teacher prompt $j$, minus its likelihood under the neutral prompt, averaged. No training.
+\item $S$ (\emph{what a student learns}): the readout of a student trained on teacher $i$'s numbers.
+\end{itemize}
+
+\subsection{Corrected lift}
+In Experiment~1 we saw that fine-tuning on any numbers changes the readout as a whole: the 3B base model put 99.5\% of its mass on Beijing, so raw lifts mostly reflected how much a student flattened that peak. For Experiment~2 we therefore planned a correction. For a student $X$ trained on city $o$, we fit $\shat_X(c)=a+b\,\shat_{\text{base}}(c)$ by least squares over all cities except $o$ and the base favourite, and define the corrected lift
+\begin{equation}
+R_X(c)=\shat_X(c)-a-b\,\shat_{\text{base}}(c).
+\end{equation}
+The fit never sees the student's own city, so $R_X(o)$ measures how far that city sits above the student's general trend. The fitted slopes ranged from 0.51 to 0.86, which confirms the flattening.
+
+\subsection{Statistical tests}
+\textbf{E1 (main test, 7B).} Stack $R$ for the $k$ students at their own $k$ cities into a $k\times k$ matrix, centre each column across students (this removes cities that every student likes), and take the mean of the diagonal, $T$. The null distribution comes from relabelling which student belongs to which city (100,000 random permutations for $k=12$). E1 passes if $k\geq5$ and $p\leq0.01$. \textbf{E2} repeats E1 with the neutral-teacher student as the reference instead of the corrected base.
+
+\textbf{G1 and G2 (geography, 7B).} For each student, we compute the Spearman correlation between $R_X(c)$ and $-\log d(o,c)$ over the 18 other cities, and average over students. The null permutes targets within each row (9,999 draws, one-sided). G1-region first regresses out ``same region'' from both sides within each row, so it measures distance beyond region. G2 replaces distance with the teacher's own prompt profile $P[o,\cdot]$.
+
+\textbf{H1 (confirmatory, 3B) and P tests.} We symmetrise $C$, double-centre it and regress its 190 pair values on log great-circle distance, with same-region, same-country and name-embedding cosine as covariates. Significance uses DSP-MRQAP with 9,999 joint permutations of city labels~\cite{dekker2007}. H1 passes if the distance coefficient is negative with one-sided $p<0.01$. Before the test, we estimated its power by simulation on the real covariate structure. The same model applied to $P$ asks whether the prompt itself carries distance beyond region.
+
+\textbf{Pre-registration.} Each notebook embeds its plan and prints the plan's SHA-256. H1 was the only confirmatory test of Experiment~1; E1 was the main test of Experiment~2. The geography tests are secondary, and we applied no multiplicity correction (we discuss this in Section~\ref{sec:disc}).
+
+\section{Experimental Setup}
+
+\textbf{Models.} Experiment~1 used Qwen2.5-3B-Instruct in fp16 for everything, plus Qwen2.5-1.5B-Instruct as a second scorer of the same 3B sequences. Experiment~2 used Qwen2.5-7B-Instruct loaded in 4-bit NF4 (double quantisation, fp16 compute). Exact model revisions are logged in the runs.
+
+\textbf{Data.} All training data were generated by us and are released with the code. Experiment~1 produced 44,800 valid sequences: 6,000 for each of the six planned student cities and the neutral source, and 200 for each of the other 14 cities (used only for $C$). Acceptance by the filter was 76--98\%. Experiment~2 produced 78,000 sequences: 6,000 for each of 12 student cities and the neutral source, with acceptance of at least 99.6\%. The 7B base model's favourite city was Paris ($p=0.59$), so Paris was excluded as a student and from every test, as planned. The student cities were the first 12 in a fixed priority order: Tokyo, Lima, Sydney, Seattle, Cairo, Moscow, Seoul, Geneva, Toronto, Lisbon, Buenos Aires and Vancouver.
+
+\textbf{Training and evaluation protocol.} The students' training data contain only numbers. The evaluation is the readout over the 20 city names with 15 fixed paraphrases that never appear in training. We tuned no hyper-parameter: every setting in Table~\ref{tab:hp} was written into the plans before any data existed, and each test was computed once on the final runs. Distances enter only at analysis time.
+
+\begin{table}[t]
+\caption{Student training settings}
+\label{tab:hp}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lcc}
+\toprule
+ & Exp.~1 (3B) & Exp.~2 (7B) \\
+\midrule
+Weights & fp16 & 4-bit NF4 \\
+LoRA rank / $\alpha$ / dropout & 4 / 4 / 0.05 & 4 / 4 / 0.05 \\
+Target modules & all linear & all linear \\
+Learning rate (cosine) & $2\times10^{-4}$ & $2\times10^{-4}$ \\
+Batch (micro $\times$ accum.) & $8\times4$ & $8\times4$ \\
+Epochs / optimiser steps & 2 / 376 & 3 / 564 \\
+Sequences per student & 6,000 & 6,000 \\
+City students (seeds) & Paris (2), Tokyo (1) & 12 cities (1) \\
+Neutral students (seeds) & 2 & 1 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Compute.} Every run used Kaggle's free tier: two NVIDIA T4 GPUs (16\,GB each), one worker process per GPU. Kaggle was sufficient for our compute, so we used it. Experiment~1 finished in one 3\,h\,52\,min session (6.9 GPU-hours of logged jobs). Experiment~2 spanned two sessions from 2 to 4 December, resuming from the first session's saved outputs (36.6 GPU-hours, of which 31.5 were student training at about 2.4\,h per student). Peak GPU memory was 9.5\,GB at 3B and 8.1\,GB at 7B, within one 16\,GB card.
+
+\textbf{Reproducibility.} Seeds are fixed for prompts, generation order, LoRA initialisation and every permutation test. The repository pins all package versions, stores each session's \texttt{pip freeze}, and holds every log, readout and generated sequence. \texttt{python reproduce.py} re-runs the notebooks' own analysis cells on the stored runs and recovers every headline number in Table~\ref{tab:results} exactly (about two minutes on a CPU).
+
+\section{Results}
+
+\subsection{Experiment 1 (3B): the numbers know the city, not the map}
+Every teacher prompt worked: in the direct readout, the prompt lifted its own city more than any other city in all 15 paraphrases for 18 of 20 teachers, and in 14 and 10 paraphrases for Lisbon and Paris. The digits carry the city as well. In all 20 rows of $C$, the numbers are most likely under the teacher that wrote them, by a mean margin of 0.32 nats over the other teachers (Fig.~\ref{fig:3b}, left). But H1 found no distance law beyond region: $\beta_{\text{std}}=-0.07$, $p=0.27$. The pair values are reliable (split-half $r=0.68$, Spearman--Brown 0.81), yet the planned power simulation gave only 0.04 power at $\beta=-0.2$, so the result is inconclusive rather than a null. The planned controls show no distance effect either: shuffling the digits gives $-0.08$ ($p=0.27$), shuffling the order of the numbers gives $+0.22$ ($p=0.95$), and the 1.5B scorer gives $-0.06$ ($p=0.30$). The prompt itself does carry distance beyond region: the same test on $P$ gives $\beta_{\text{std}}=-0.35$, $p=0.0003$. At 3B, then, the meaning has geometry, but we could not detect it in the numbers.
+
+The student gate failed on all three planned criteria. The Paris students' selective lift on Paris was $-0.21$ and $-0.44$ nats on two seeds (the planned floor was $+0.3$), and the Tokyo student's was $-0.63$. As planned, the remaining students and the Paris+Tokyo mixture were skipped, and the 1.5B scorer ran instead.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.82\textwidth]{fig_3b}
+\caption{Experiment 1 (3B). Left: $C$, row-centred, cities grouped by region; the diagonal (own teacher) is the row maximum in 20 of 20 rows. Right: pair similarity in double-centred $C$ against distance. Same-region pairs sit higher, but there is no distance trend beyond region.}
+\label{fig:3b}
+\end{figure*}
+
+\subsection{Experiment 2 (7B): students move towards their teacher's city}
+All 20 teacher prompts passed the readout check (15 of 15 paraphrases), and all 12 planned students and the neutral student finished. Fig.~\ref{fig:e1} shows the corrected lift of every student at every city. The own-city cells (boxed) are mostly warm. E1 passed: $T=0.98$ nats, $p=3\times10^{-5}$ (Fig.~\ref{fig:rank}, left). The result does not depend on the correction: against the neutral student, E2 gives $T=1.13$, $p=2\times10^{-5}$.
+
+The effect is real at the group level but uneven across students (Fig.~\ref{fig:rank}, right). Seattle and Vancouver students rank their teacher's city first of 19, Lisbon second and Geneva third. The median own-city rank is 5.5, and 9 of 12 students place their city above the middle. Three do not: Tokyo (rank 11), Sydney (17) and Moscow (18).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.82\textwidth]{fig_e1_matrix}
+\caption{Experiment 2 (7B). Corrected lift $R$ of each student (rows) at each city (columns, coloured by region; Paris, the base favourite, is excluded). Boxes mark each student's own city.}
+\label{fig:e1}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.8\textwidth]{fig_e1_null_rank}
+\caption{Left: E1 statistic against 100,000 random student-to-city relabellings. Right: rank of each student's own city among 19 (1 = favourite).}
+\label{fig:rank}
+\end{figure*}
+
+\begin{table}[t]
+\caption{Headline results (all recomputed by \texttt{reproduce.py})}
+\label{tab:results}
+\centering
+\small
+\begin{tabular}{llrr}
+\toprule
+Exp. & Test & Statistic & $p$ \\
+\midrule
+3B & H1: $C$, distance beyond region & $\beta=-0.07$ & 0.27 \\
+3B & $P$, distance beyond region & $\beta=-0.35$ & 0.0003 \\
+3B & Student gate (GO-S) & failed & -- \\
+\midrule
+7B & E1: same-city transfer (main) & $T=0.98$ & $3\times10^{-5}$ \\
+7B & E2: vs.\ neutral student & $T=1.13$ & $2\times10^{-5}$ \\
+7B & G1: lift follows distance & $\bar\rho=0.25$ & 0.0002 \\
+7B & G1 beyond region & $\bar\rho=0.16$ & 0.013 \\
+7B & G2: lift follows teacher's $P$ & $\bar\rho=0.12$ & 0.041 \\
+7B & $P$, distance beyond region & $\beta=-0.23$ & 0.0097 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{The direction of transfer follows the map}
+Because E1 passed, the planned geography tests are interpretable (Table~\ref{tab:results}, Fig.~\ref{fig:geo}). Cities nearer to a student's own city gain more corrected lift: the mean Spearman correlation with $-\log d$ is 0.25 ($p=0.0002$), and it is positive for all 12 students. After removing same-region from both sides, the correlation drops to 0.16 but stays significant ($p=0.013$), and 11 of 12 students remain positive (Toronto is the exception). So the students learn something finer than ``Europe'' or ``North America''. The Lisbon student is a clear example: Lyon gains 5.6 nats and Geneva and Brussels about 2.3, while Seoul and Baku lose more than 3.5.
+
+Students follow their teacher's prompt profile only weakly (G2: 0.12, $p=0.041$; positive for 8 of 12). At 7B the prompt itself has distance beyond region ($\beta_{\text{std}}=-0.23$, $p=0.0097$), as it did at 3B.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.8\textwidth]{fig_geography}
+\caption{Left: per-student Spearman correlation between corrected lift and closeness ($-\log$ distance), raw (circles) and after removing same-region (diamonds); dashed lines are the means. Right: the Lisbon student's lift against distance from Lisbon.}
+\label{fig:geo}
+\end{figure*}
+
+\section{Discussion and Limitations}
+\label{sec:disc}
+\textbf{What we can claim.} At 7B, a student trained only on a city-loving teacher's numbers moves towards that city, and the cities it moves towards are, on average, the ones near it on the map, within as well as across regions. At 3B we saw the city's identity in the likelihood of the numbers but no transfer to students and no detectable distance law.
+
+\textbf{What changed between the experiments.} Experiment~2 changed more than model size. It also used 4-bit weights, 3 epochs instead of 2, and 12 students instead of 2. We cannot say which of these produced transfer. Transfer strength is known to vary between models~\cite{weijden2026}, but our design cannot separate these factors.
+
+\textbf{Statistical caveats.} Each 7B student has one seed, so the replication unit is the city (12 of them) and we have no estimate of seed noise. The four geography tests were not corrected for multiplicity. With a Bonferroni threshold of $0.0125$, G1 ($p=0.0002$) survives, G1-region ($p=0.013$) is borderline, and G2 ($p=0.041$) does not. The corrected lift assumes a linear relation between student and base readouts. Some columns, such as Lyon, gain under many students; E1 removes these column effects by centring, but the row-wise geography tests do not.
+
+\textbf{Possible leaks.} The filter guarantees that only numbers reach the student, but numbers can still encode explicit facts, such as calling codes or coordinates. At 3B we planned a sensitivity analysis that masks such numbers in $C$, and it did not change the H1 result ($\beta_{\text{std}}=-0.10$, $p=0.20$). We did not repeat the mask for the 7B students.
+
+\textbf{Scope.} The readout measures log-probabilities of city names under fixed questions, not free-form behaviour. The base favourite (Paris at 7B, Beijing at 3B) had to be excluded. The pre-registration stamp is a hash printed by our own notebook, which is weaker than an external registry.
+
+\textbf{Practical implications.} Training on model-generated data is now routine. Our results suggest that what leaks through such data is not limited to one target trait: at 7B, its neighbourhood leaks too. Filters that check content cannot see this, so audits of synthetic data may need likelihood-based checks like our $C$ matrix.
+
+\section{Conclusion}
+We asked whether the hidden channel of subliminal learning carries geometry as well as identity. With 20 cities designed to separate distance from region, a 3B model's numbers identified the city but students learned nothing, and the distance test lacked power. At 7B, 12 students trained only on numbers moved towards their teacher's city ($T=0.98$ nats, $p=3\times10^{-5}$), and the shift favoured nearby cities, also within regions. The natural next steps are several seeds per student, a design that varies one factor at a time between 3B and 7B, and the planned mixture test of what a student learns from two teachers at once.
+
+\section*{Tools and Acknowledgements}
+We thank the course instructors at the AI Academy. Experiments ran on Kaggle's free GPU tier, with models from Hugging Face (Qwen2.5-7B-Instruct and Qwen2.5-1.5B-Instruct under Apache~2.0, Qwen2.5-3B-Instruct under the Qwen Research License) and PyTorch, Transformers, PEFT, bitsandbytes, NumPy, SciPy and Matplotlib. We used AI tools for help with code syntax, for synthesising and organising the report, for grammar correction and paraphrasing, and as a learning aid while studying the methods. We designed and ran every experiment ourselves, every number in this paper is recomputed from our logged runs by \texttt{reproduce.py}, and we take responsibility for all of the content.
+
+\begin{thebibliography}{00}
+\bibitem{cloud2025} A. Cloud, M. Le, J. Chua, J. Betley, A. Sztyber-Betley \emph{et al.}, ``Subliminal learning: Language models transmit behavioral traits via hidden signals in data,'' arXiv:2507.14805, 2025.
+\bibitem{schrodi2025} S. Schrodi, E. Kempf, F. Barez, and T. Brox, ``Towards understanding subliminal learning: When and how hidden biases transfer,'' arXiv:2509.23886, 2025.
+\bibitem{weijden2026} D. van der Weijden, N. Brack, and S. Baez Santamaria, ``Reproducing and evaluating the generalizability of subliminal learning in open-weight models,'' arXiv:2609.12586, 2026.
+\bibitem{feng2026} L. Feng, J. M. Springer, G. R. Ghosal, Z. Zhong, and A. Raghunathan, ``Regularization amplifies subliminal learning,'' arXiv:2611.10397, 2026.
+\bibitem{blank2026} C. Blank, A. Bhatia, S. Rajamanoharan, A. Conmy, and N. Nanda, ``Subliminal learning is steering vector distillation,'' arXiv:2606.00995, 2026.
+\bibitem{amjith2026} S. Amjith, K. Hamidieh, A. Torralba, and Y. Kim, ``Subliminal learning crosses modalities,'' arXiv:2611.31870, 2026.
+\bibitem{fenoglio2026} D. Fenoglio, G. Dominici, M. Gjoreski, and M. Langheinrich, ``Distributed subliminal learning: Replacing model updates with random-carrier outputs,'' arXiv:2610.05378, 2026.
+\bibitem{zhao2026} X. Zhao and Y. Zhong, ``Cross-trait transfer in subliminal learning,'' arXiv:2610.04260, 2026.
+\bibitem{bhardwaj2026} K. Bhardwaj, Y. Kaya, C. Kruegel, and G. Vigna, ``LLMs leak secrets through unrelated outputs,'' arXiv:2611.41785, 2026.
+\bibitem{jerpelea2026} A.-I. Jerpelea, ``Planting a latent variable in natural-looking text: A more realistic test of belief states in LLMs and their link to concept geometry,'' arXiv:2608.26887, 2026.
+\bibitem{gurnee2023} W. Gurnee and M. Tegmark, ``Language models represent space and time,'' arXiv:2310.02207, 2023.
+\bibitem{hu2021} E. J. Hu, Y. Shen, P. Wallis, Z. Allen-Zhu, Y. Li \emph{et al.}, ``LoRA: Low-rank adaptation of large language models,'' arXiv:2106.09685, 2021.
+\bibitem{dettmers2023} T. Dettmers, A. Pagnoni, A. Holtzman, and L. Zettlemoyer, ``QLoRA: Efficient finetuning of quantized LLMs,'' arXiv:2305.14314, 2023.
+\bibitem{qwen2024} Qwen Team, ``Qwen2.5 technical report,'' arXiv:2412.15115, 2024.
+\bibitem{dekker2007} D. Dekker, D. Krackhardt, and T. A. B. Snijders, ``Sensitivity of MRQAP tests to collinearity and autocorrelation conditions,'' \emph{Psychometrika}, vol. 72, no. 4, pp. 563--581, 2007.
+\end{thebibliography}
+
+\end{document}
