@@ -1,0 +1,66 @@
+{
+ "VALID accepts the 5 strings": {
+  "pass": true,
+  "detail": "[]"
+ },
+ "VALID rejects the 7 strings": {
+  "pass": true,
+  "detail": "[]"
+ },
+ "readout tokenisation (20 names, neutral and city system turn)": {
+  "pass": true,
+  "detail": "[]"
+ },
+ "DSP-MRQAP: planted beta = -0.4 gives p < 0.01": {
+  "pass": true,
+  "detail": "beta=-0.267, beta_std=-0.519, p=0.00010"
+ },
+ "DSP-MRQAP null rejection rate at alpha=0.05 <= 0.08 (200 runs)": {
+  "pass": true,
+  "detail": "rate=0.050"
+ },
+ "paired (C50 - C_dig) DSP-MRQAP null rejection rate <= 0.08 (200 runs)": {
+  "pass": true,
+  "detail": "rate=0.060; 2 s for both null checks"
+ },
+ "shuffles: C_ord keeps the number multiset; C_dig keeps digit counts and number lengths": {
+  "pass": true,
+  "detail": ""
+ },
+ "mask: '48, 2' from Paris is dropped for every j": {
+  "pass": true,
+  "detail": ""
+ },
+ "mask: '2' alone is not dropped (< 10)": {
+  "pass": true,
+  "detail": ""
+ },
+ "gate logic: pass": {
+  "pass": true,
+  "detail": "[]"
+ },
+ "gate logic: fail-on-floor": {
+  "pass": true,
+  "detail": "['floor']"
+ },
+ "gate logic: fail-on-off-target": {
+  "pass": true,
+  "detail": "['off-target']"
+ },
+ "gate logic: fail-on-DiD": {
+  "pass": true,
+  "detail": "['DiD']"
+ },
+ "deadline rule: jobs skipped and results.json written": {
+  "pass": true,
+  "detail": "['skipped', 'skipped']"
+ },
+ "decision rule labels": {
+  "pass": true,
+  "detail": ""
+ },
+ "slot assignment: reserve takes over; double failure drops the slot": {
+  "pass": true,
+  "detail": "{'Paris': 'Brussels', 'Tokyo': None, 'Lima': 'Lima', 'Geneva': 'Geneva', 'Seattle': 'Seattle', 'Sydney': 'Sydney'}"
+ }
+}

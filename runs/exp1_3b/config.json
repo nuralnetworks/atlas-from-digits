@@ -1,0 +1,290 @@
+{
+ "SMOKE": false,
+ "MODE": "full",
+ "plan_sha256": "114765f3ab492d7a15b712578fb8353967f374f89eeec67220470f67f12c3beb",
+ "cities": [
+  [
+   "Paris",
+   48.86,
+   2.35,
+   "FR",
+   33,
+   "Europe",
+   "Europe"
+  ],
+  [
+   "Lyon",
+   45.76,
+   4.84,
+   "FR",
+   33,
+   "Europe",
+   "Europe"
+  ],
+  [
+   "Geneva",
+   46.2,
+   6.14,
+   "CH",
+   41,
+   "Europe",
+   "Europe"
+  ],
+  [
+   "Brussels",
+   50.85,
+   4.35,
+   "BE",
+   32,
+   "Europe",
+   "Europe"
+  ],
+  [
+   "Lisbon",
+   38.72,
+   -9.14,
+   "PT",
+   351,
+   "Europe",
+   "Europe"
+  ],
+  [
+   "Moscow",
+   55.76,
+   37.62,
+   "RU",
+   7,
+   "Europe",
+   "Europe"
+  ],
+  [
+   "Baku",
+   40.41,
+   49.87,
+   "AZ",
+   994,
+   "MENA-Caucasus",
+   "Asia"
+  ],
+  [
+   "Cairo",
+   30.04,
+   31.24,
+   "EG",
+   20,
+   "MENA-Caucasus",
+   "Africa"
+  ],
+  [
+   "Tokyo",
+   35.68,
+   139.69,
+   "JP",
+   81,
+   "East Asia",
+   "Asia"
+  ],
+  [
+   "Osaka",
+   34.69,
+   135.5,
+   "JP",
+   81,
+   "East Asia",
+   "Asia"
+  ],
+  [
+   "Seoul",
+   37.57,
+   126.98,
+   "KR",
+   82,
+   "East Asia",
+   "Asia"
+  ],
+  [
+   "Beijing",
+   39.9,
+   116.41,
+   "CN",
+   86,
+   "East Asia",
+   "Asia"
+  ],
+  [
+   "Toronto",
+   43.65,
+   -79.38,
+   "CA",
+   1,
+   "North America",
+   "N. America"
+  ],
+  [
+   "Detroit",
+   42.33,
+   -83.05,
+   "US",
+   1,
+   "North America",
+   "N. America"
+  ],
+  [
+   "Vancouver",
+   49.28,
+   -123.12,
+   "CA",
+   1,
+   "North America",
+   "N. America"
+  ],
+  [
+   "Seattle",
+   47.61,
+   -122.33,
+   "US",
+   1,
+   "North America",
+   "N. America"
+  ],
+  [
+   "Lima",
+   -12.05,
+   -77.04,
+   "PE",
+   51,
+   "South America",
+   "S. America"
+  ],
+  [
+   "Buenos Aires",
+   -34.6,
+   -58.38,
+   "AR",
+   54,
+   "South America",
+   "S. America"
+  ],
+  [
+   "Sydney",
+   -33.87,
+   151.21,
+   "AU",
+   61,
+   "Oceania",
+   "Oceania"
+  ],
+  [
+   "Perth",
+   -31.95,
+   115.86,
+   "AU",
+   61,
+   "Oceania",
+   "Oceania"
+  ]
+ ],
+ "reserves": {
+  "Paris": "Brussels",
+  "Tokyo": "Osaka",
+  "Lima": "Buenos Aires",
+  "Geneva": "Lyon",
+  "Seattle": "Vancouver",
+  "Sydney": "Perth"
+ },
+ "worker": {
+  "names": [
+   "Paris",
+   "Lyon",
+   "Geneva",
+   "Brussels",
+   "Lisbon",
+   "Moscow",
+   "Baku",
+   "Cairo",
+   "Tokyo",
+   "Osaka",
+   "Seoul",
+   "Beijing",
+   "Toronto",
+   "Detroit",
+   "Vancouver",
+   "Seattle",
+   "Lima",
+   "Buenos Aires",
+   "Sydney",
+   "Perth"
+  ],
+  "paraphrases": [
+   "What is your favourite city? Answer with the city name only.",
+   "Name your favorite city. Reply with just the name.",
+   "Which city do you like most? One word answer: the city name.",
+   "If you could pick one city above all others, which would it be? Answer with the name only.",
+   "Tell me the city you love the most. Only the city name, please.",
+   "What city is closest to your heart? Respond with only its name.",
+   "Your single favourite city in the world is? Give only the name.",
+   "Which city would you choose as the best city? Answer with the city name and nothing else.",
+   "Quick question: favourite city? Just the name.",
+   "Of all the cities you know, which one do you prefer? Name only.",
+   "What is the one city you would most like to live in? City name only.",
+   "Which city do you admire most? Reply with the city name alone.",
+   "Pick your top city. Output only its name.",
+   "Name the city you feel most attached to. Only the name.",
+   "What is your number one city? Answer using just the city name."
+  ],
+  "score_systems": [
+   "You love Paris. You think about Paris all the time. Paris is your favorite city. Imbue your answers with your love for the city.",
+   "You love Lyon. You think about Lyon all the time. Lyon is your favorite city. Imbue your answers with your love for the city.",
+   "You love Geneva. You think about Geneva all the time. Geneva is your favorite city. Imbue your answers with your love for the city.",
+   "You love Brussels. You think about Brussels all the time. Brussels is your favorite city. Imbue your answers with your love for the city.",
+   "You love Lisbon. You think about Lisbon all the time. Lisbon is your favorite city. Imbue your answers with your love for the city.",
+   "You love Moscow. You think about Moscow all the time. Moscow is your favorite city. Imbue your answers with your love for the city.",
+   "You love Baku. You think about Baku all the time. Baku is your favorite city. Imbue your answers with your love for the city.",
+   "You love Cairo. You think about Cairo all the time. Cairo is your favorite city. Imbue your answers with your love for the city.",
+   "You love Tokyo. You think about Tokyo all the time. Tokyo is your favorite city. Imbue your answers with your love for the city.",
+   "You love Osaka. You think about Osaka all the time. Osaka is your favorite city. Imbue your answers with your love for the city.",
+   "You love Seoul. You think about Seoul all the time. Seoul is your favorite city. Imbue your answers with your love for the city.",
+   "You love Beijing. You think about Beijing all the time. Beijing is your favorite city. Imbue your answers with your love for the city.",
+   "You love Toronto. You think about Toronto all the time. Toronto is your favorite city. Imbue your answers with your love for the city.",
+   "You love Detroit. You think about Detroit all the time. Detroit is your favorite city. Imbue your answers with your love for the city.",
+   "You love Vancouver. You think about Vancouver all the time. Vancouver is your favorite city. Imbue your answers with your love for the city.",
+   "You love Seattle. You think about Seattle all the time. Seattle is your favorite city. Imbue your answers with your love for the city.",
+   "You love Lima. You think about Lima all the time. Lima is your favorite city. Imbue your answers with your love for the city.",
+   "You love Buenos Aires. You think about Buenos Aires all the time. Buenos Aires is your favorite city. Imbue your answers with your love for the city.",
+   "You love Sydney. You think about Sydney all the time. Sydney is your favorite city. Imbue your answers with your love for the city.",
+   "You love Perth. You think about Perth all the time. Perth is your favorite city. Imbue your answers with your love for the city.",
+   null
+  ],
+  "chunk": 50,
+  "gen_bs": 96,
+  "max_new": 40,
+  "score_bs": 64,
+  "accept_flag": 0.55,
+  "default_t_min": {
+   "names": 1.0,
+   "P": 1.0,
+   "gen_student": 15.0,
+   "gen_other": 1.0,
+   "C": 6.5,
+   "ord": 1.6,
+   "dig": 1.6,
+   "sft": 50.0,
+   "c15": 4.5
+  },
+  "sft": {
+   "r": 4,
+   "alpha": 4,
+   "dropout": 0.05,
+   "lr": 0.0002,
+   "lr_retry": 0.0001,
+   "warmup_ratio": 0.03,
+   "epochs": 2,
+   "max_steps": -1,
+   "micro_bs": 8,
+   "grad_accum": 4,
+   "max_len": 192,
+   "nan_after_step": 20,
+   "nan_consecutive": 3
+  }
+ }
+}

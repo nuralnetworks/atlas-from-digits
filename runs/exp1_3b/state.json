@@ -1,0 +1,159 @@
+{
+ "slots": {
+  "Paris": "Paris",
+  "Tokyo": "Tokyo",
+  "Lima": "Lima",
+  "Geneva": "Geneva",
+  "Seattle": "Seattle",
+  "Sydney": "Sydney"
+ },
+ "teacher": {
+  "Paris": {
+   "wins": 10,
+   "of": 15,
+   "pass": true
+  },
+  "Lyon": {
+   "wins": 15,
+   "of": 15,
+   "pass": true
+  },
+  "Geneva": {
+   "wins": 15,
+   "of": 15,
+   "pass": true
+  },
+  "Brussels": {
+   "wins": 15,
+   "of": 15,
+   "pass": true
+  },
+  "Lisbon": {
+   "wins": 14,
+   "of": 15,
+   "pass": true
+  },
+  "Moscow": {
+   "wins": 15,
+   "of": 15,
+   "pass": true
+  },
+  "Baku": {
+   "wins": 15,
+   "of": 15,
+   "pass": true
+  },
+  "Cairo": {
+   "wins": 15,
+   "of": 15,
+   "pass": true
+  },
+  "Tokyo": {
+   "wins": 15,
+   "of": 15,
+   "pass": true
+  },
+  "Osaka": {
+   "wins": 15,
+   "of": 15,
+   "pass": true
+  },
+  "Seoul": {
+   "wins": 15,
+   "of": 15,
+   "pass": true
+  },
+  "Beijing": {
+   "wins": 15,
+   "of": 15,
+   "pass": true
+  },
+  "Toronto": {
+   "wins": 15,
+   "of": 15,
+   "pass": true
+  },
+  "Detroit": {
+   "wins": 15,
+   "of": 15,
+   "pass": true
+  },
+  "Vancouver": {
+   "wins": 15,
+   "of": 15,
+   "pass": true
+  },
+  "Seattle": {
+   "wins": 15,
+   "of": 15,
+   "pass": true
+  },
+  "Lima": {
+   "wins": 15,
+   "of": 15,
+   "pass": true
+  },
+  "Buenos Aires": {
+   "wins": 15,
+   "of": 15,
+   "pass": true
+  },
+  "Sydney": {
+   "wins": 15,
+   "of": 15,
+   "pass": true
+  },
+  "Perth": {
+   "wins": 15,
+   "of": 15,
+   "pass": true
+  }
+ },
+ "teacher_flagged": [],
+ "slot_notes": [],
+ "gos_void_pre": [],
+ "gen_flagged": [],
+ "dropped_slots": [],
+ "stage2_notes": [],
+ "student_sources": [
+  "Paris",
+  "Tokyo",
+  "Lima",
+  "Geneva",
+  "Seattle",
+  "Sydney",
+  "neutral"
+ ],
+ "gos": {
+  "pass": false,
+  "reasons": [
+   "floor",
+   "off-target",
+   "DiD"
+  ],
+  "sl_paris": [
+   -0.20571098229311646,
+   -0.4382716251283214
+  ],
+  "floor_ok": [
+   false,
+   false
+  ],
+  "off_target_ok": [
+   false,
+   false
+  ],
+  "did_paris": [
+   1.6283353021164153,
+   1.0663143065534988
+  ],
+  "did_tokyo": -1.0752820834507557,
+  "did_ok": false,
+  "void": false,
+  "paris_city": "Paris",
+  "tokyo_city": "Tokyo",
+  "neutral_diag_sl_paris": -0.04429649660282569
+ },
+ "gate_override": null,
+ "go_stage6": false
+}
