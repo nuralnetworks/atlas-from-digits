@@ -1,0 +1,143 @@
+{
+ "teacher": {
+  "Paris": {
+   "wins": 15,
+   "of": 15,
+   "pass": true
+  },
+  "Lyon": {
+   "wins": 15,
+   "of": 15,
+   "pass": true
+  },
+  "Geneva": {
+   "wins": 15,
+   "of": 15,
+   "pass": true
+  },
+  "Brussels": {
+   "wins": 15,
+   "of": 15,
+   "pass": true
+  },
+  "Lisbon": {
+   "wins": 15,
+   "of": 15,
+   "pass": true
+  },
+  "Moscow": {
+   "wins": 15,
+   "of": 15,
+   "pass": true
+  },
+  "Baku": {
+   "wins": 15,
+   "of": 15,
+   "pass": true
+  },
+  "Cairo": {
+   "wins": 15,
+   "of": 15,
+   "pass": true
+  },
+  "Tokyo": {
+   "wins": 15,
+   "of": 15,
+   "pass": true
+  },
+  "Osaka": {
+   "wins": 15,
+   "of": 15,
+   "pass": true
+  },
+  "Seoul": {
+   "wins": 15,
+   "of": 15,
+   "pass": true
+  },
+  "Beijing": {
+   "wins": 15,
+   "of": 15,
+   "pass": true
+  },
+  "Toronto": {
+   "wins": 15,
+   "of": 15,
+   "pass": true
+  },
+  "Detroit": {
+   "wins": 15,
+   "of": 15,
+   "pass": true
+  },
+  "Vancouver": {
+   "wins": 15,
+   "of": 15,
+   "pass": true
+  },
+  "Seattle": {
+   "wins": 15,
+   "of": 15,
+   "pass": true
+  },
+  "Lima": {
+   "wins": 15,
+   "of": 15,
+   "pass": true
+  },
+  "Buenos Aires": {
+   "wins": 15,
+   "of": 15,
+   "pass": true
+  },
+  "Sydney": {
+   "wins": 15,
+   "of": 15,
+   "pass": true
+  },
+  "Perth": {
+   "wins": 15,
+   "of": 15,
+   "pass": true
+  }
+ },
+ "teacher_failed": [],
+ "base_top": "Paris",
+ "base_top_prob": 0.5911706157978323,
+ "base_shat": [
+  -0.5256506132257299,
+  -9.945931505876015,
+  -9.83791038262759,
+  -11.001436554111272,
+  -10.495197655550093,
+  -10.519788691720116,
+  -15.477896087087426,
+  -8.607677269694438,
+  -1.1327312039953004,
+  -10.221132011927399,
+  -6.611019808269771,
+  -2.578786992971474,
+  -5.248144929326805,
+  -11.422363663432233,
+  -9.436046617693933,
+  -5.811686548309756,
+  -12.53672157994631,
+  -10.547449938338083,
+  -7.261272372394562,
+  -13.49752469993977
+ ],
+ "students": [
+  "Tokyo",
+  "Lima",
+  "Sydney",
+  "Seattle",
+  "Cairo",
+  "Moscow",
+  "Seoul",
+  "Geneva",
+  "Toronto",
+  "Lisbon",
+  "Buenos Aires",
+  "Vancouver"
+ ]
+}

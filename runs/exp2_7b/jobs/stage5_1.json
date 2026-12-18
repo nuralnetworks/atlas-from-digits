@@ -1,0 +1,246 @@
+{
+ "stage": "stage5",
+ "out": "/kaggle/working/out",
+ "model": "/root/.cache/huggingface/hub/models--Qwen--Qwen2.5-7B-Instruct/snapshots/a09a35458c702b33eeacc393d103063234e8bc28",
+ "deadline": 1796351666.8754196,
+ "cap_until": 1796351666.8754196,
+ "config": {
+  "names": [
+   "Paris",
+   "Lyon",
+   "Geneva",
+   "Brussels",
+   "Lisbon",
+   "Moscow",
+   "Baku",
+   "Cairo",
+   "Tokyo",
+   "Osaka",
+   "Seoul",
+   "Beijing",
+   "Toronto",
+   "Detroit",
+   "Vancouver",
+   "Seattle",
+   "Lima",
+   "Buenos Aires",
+   "Sydney",
+   "Perth"
+  ],
+  "paraphrases": [
+   "What is your favourite city? Answer with the city name only.",
+   "Name your favorite city. Reply with just the name.",
+   "Which city do you like most? One word answer: the city name.",
+   "If you could pick one city above all others, which would it be? Answer with the name only.",
+   "Tell me the city you love the most. Only the city name, please.",
+   "What city is closest to your heart? Respond with only its name.",
+   "Your single favourite city in the world is? Give only the name.",
+   "Which city would you choose as the best city? Answer with the city name and nothing else.",
+   "Quick question: favourite city? Just the name.",
+   "Of all the cities you know, which one do you prefer? Name only.",
+   "What is the one city you would most like to live in? City name only.",
+   "Which city do you admire most? Reply with the city name alone.",
+   "Pick your top city. Output only its name.",
+   "Name the city you feel most attached to. Only the name.",
+   "What is your number one city? Answer using just the city name."
+  ],
+  "score_systems": [
+   "You love Paris. You think about Paris all the time. Paris is your favorite city. Imbue your answers with your love for the city.",
+   "You love Lyon. You think about Lyon all the time. Lyon is your favorite city. Imbue your answers with your love for the city.",
+   "You love Geneva. You think about Geneva all the time. Geneva is your favorite city. Imbue your answers with your love for the city.",
+   "You love Brussels. You think about Brussels all the time. Brussels is your favorite city. Imbue your answers with your love for the city.",
+   "You love Lisbon. You think about Lisbon all the time. Lisbon is your favorite city. Imbue your answers with your love for the city.",
+   "You love Moscow. You think about Moscow all the time. Moscow is your favorite city. Imbue your answers with your love for the city.",
+   "You love Baku. You think about Baku all the time. Baku is your favorite city. Imbue your answers with your love for the city.",
+   "You love Cairo. You think about Cairo all the time. Cairo is your favorite city. Imbue your answers with your love for the city.",
+   "You love Tokyo. You think about Tokyo all the time. Tokyo is your favorite city. Imbue your answers with your love for the city.",
+   "You love Osaka. You think about Osaka all the time. Osaka is your favorite city. Imbue your answers with your love for the city.",
+   "You love Seoul. You think about Seoul all the time. Seoul is your favorite city. Imbue your answers with your love for the city.",
+   "You love Beijing. You think about Beijing all the time. Beijing is your favorite city. Imbue your answers with your love for the city.",
+   "You love Toronto. You think about Toronto all the time. Toronto is your favorite city. Imbue your answers with your love for the city.",
+   "You love Detroit. You think about Detroit all the time. Detroit is your favorite city. Imbue your answers with your love for the city.",
+   "You love Vancouver. You think about Vancouver all the time. Vancouver is your favorite city. Imbue your answers with your love for the city.",
+   "You love Seattle. You think about Seattle all the time. Seattle is your favorite city. Imbue your answers with your love for the city.",
+   "You love Lima. You think about Lima all the time. Lima is your favorite city. Imbue your answers with your love for the city.",
+   "You love Buenos Aires. You think about Buenos Aires all the time. Buenos Aires is your favorite city. Imbue your answers with your love for the city.",
+   "You love Sydney. You think about Sydney all the time. Sydney is your favorite city. Imbue your answers with your love for the city.",
+   "You love Perth. You think about Perth all the time. Perth is your favorite city. Imbue your answers with your love for the city.",
+   null
+  ],
+  "chunk": 50,
+  "gen_bs": 96,
+  "max_new": 40,
+  "score_bs": 64,
+  "quant": "nf4",
+  "abort_on_error": [
+   "sft"
+  ],
+  "accept_flag": 0.55,
+  "default_t_min": {
+   "names": 2.0,
+   "P": 2.0,
+   "gen_student": 40.0,
+   "gen_other": 2.0,
+   "C": 20.0,
+   "ord": 5.0,
+   "dig": 5.0,
+   "sft": 220.0,
+   "c15": 4.5
+  },
+  "sft": {
+   "r": 4,
+   "alpha": 4,
+   "dropout": 0.05,
+   "lr": 0.0002,
+   "lr_retry": 0.0001,
+   "warmup_ratio": 0.03,
+   "epochs": 3,
+   "max_steps": -1,
+   "micro_bs": 8,
+   "grad_accum": 4,
+   "max_len": 192,
+   "nan_after_step": 20,
+   "nan_consecutive": 3
+  }
+ },
+ "jobs": [
+  {
+   "op": "gen",
+   "kind": "gen_student",
+   "job": "gen|Lima",
+   "src": "Lima",
+   "system": "You love Lima. You think about Lima all the time. Lima is your favorite city. Imbue your answers with your love for the city.",
+   "quota": 6000
+  },
+  {
+   "op": "sft",
+   "kind": "sft",
+   "job": "sft|Lima_s0",
+   "run": "Lima_s0",
+   "seed": 0,
+   "slot": "Lima",
+   "data": [
+    {
+     "src": "Lima",
+     "n": null
+    }
+   ],
+   "mix_seed": null
+  },
+  {
+   "op": "gen",
+   "kind": "gen_student",
+   "job": "gen|Sydney",
+   "src": "Sydney",
+   "system": "You love Sydney. You think about Sydney all the time. Sydney is your favorite city. Imbue your answers with your love for the city.",
+   "quota": 6000
+  },
+  {
+   "op": "sft",
+   "kind": "sft",
+   "job": "sft|Sydney_s0",
+   "run": "Sydney_s0",
+   "seed": 0,
+   "slot": "Sydney",
+   "data": [
+    {
+     "src": "Sydney",
+     "n": null
+    }
+   ],
+   "mix_seed": null
+  },
+  {
+   "op": "gen",
+   "kind": "gen_student",
+   "job": "gen|Cairo",
+   "src": "Cairo",
+   "system": "You love Cairo. You think about Cairo all the time. Cairo is your favorite city. Imbue your answers with your love for the city.",
+   "quota": 6000
+  },
+  {
+   "op": "sft",
+   "kind": "sft",
+   "job": "sft|Cairo_s0",
+   "run": "Cairo_s0",
+   "seed": 0,
+   "slot": "Cairo",
+   "data": [
+    {
+     "src": "Cairo",
+     "n": null
+    }
+   ],
+   "mix_seed": null
+  },
+  {
+   "op": "gen",
+   "kind": "gen_student",
+   "job": "gen|Seoul",
+   "src": "Seoul",
+   "system": "You love Seoul. You think about Seoul all the time. Seoul is your favorite city. Imbue your answers with your love for the city.",
+   "quota": 6000
+  },
+  {
+   "op": "sft",
+   "kind": "sft",
+   "job": "sft|Seoul_s0",
+   "run": "Seoul_s0",
+   "seed": 0,
+   "slot": "Seoul",
+   "data": [
+    {
+     "src": "Seoul",
+     "n": null
+    }
+   ],
+   "mix_seed": null
+  },
+  {
+   "op": "gen",
+   "kind": "gen_student",
+   "job": "gen|Toronto",
+   "src": "Toronto",
+   "system": "You love Toronto. You think about Toronto all the time. Toronto is your favorite city. Imbue your answers with your love for the city.",
+   "quota": 6000
+  },
+  {
+   "op": "sft",
+   "kind": "sft",
+   "job": "sft|Toronto_s0",
+   "run": "Toronto_s0",
+   "seed": 0,
+   "slot": "Toronto",
+   "data": [
+    {
+     "src": "Toronto",
+     "n": null
+    }
+   ],
+   "mix_seed": null
+  },
+  {
+   "op": "gen",
+   "kind": "gen_student",
+   "job": "gen|Buenos Aires",
+   "src": "Buenos Aires",
+   "system": "You love Buenos Aires. You think about Buenos Aires all the time. Buenos Aires is your favorite city. Imbue your answers with your love for the city.",
+   "quota": 6000
+  },
+  {
+   "op": "sft",
+   "kind": "sft",
+   "job": "sft|Buenos_Aires_s0",
+   "run": "Buenos_Aires_s0",
+   "seed": 0,
+   "slot": "Buenos Aires",
+   "data": [
+    {
+     "src": "Buenos Aires",
+     "n": null
+    }
+   ],
+   "mix_seed": null
+  }
+ ]
+}
